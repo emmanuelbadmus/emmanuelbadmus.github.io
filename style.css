@@ -76,8 +76,8 @@ body {
 
 /* Card Container layout */
 .card-container {
-    width: 1150px;
-    height: 620px;
+    width: min(1150px, 94vw);
+    height: min(700px, calc(100vh - 3rem));
     max-width: 95%;
     max-height: 90vh;
     border: 1px solid var(--border-color);
@@ -180,6 +180,7 @@ body {
 
 .tab-link {
     flex: 1;
+    white-space: nowrap;
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
@@ -288,6 +289,37 @@ li {
 #experience li {
     margin-bottom: 1.25rem;
     position: relative;
+}
+
+/* Shorter laptop/desktop windows: tighten spacing so the sidebar and tabs fit without clipping */
+@media (min-width: 769px) and (max-height: 820px) {
+    .sidebar {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .profile-pic {
+        width: 110px;
+        height: 140px;
+        margin-bottom: 0.75rem;
+    }
+
+    .contact-list {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+    }
+
+    .contact-list li {
+        margin-bottom: 0.35rem;
+    }
+
+    .tab-link {
+        padding: 0.9rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .tab-content-container {
+        padding: 1.25rem 1.75rem;
+    }
 }
 
 /* Responsive Stacking Layout on Tablets / Mobile */
