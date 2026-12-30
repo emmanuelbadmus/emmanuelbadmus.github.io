@@ -9,49 +9,54 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <img src="headshot.jpg" alt="Emmanuel O. Badmus" class="headshot">
-        <div>
-            <h1>Emmanuel O. Badmus</h1>
-            <p class="tagline">Power Systems &amp; AI Researcher</p>
-            <p>Ph.D. Researcher, Electrical Engineering, University of Vermont<br>
-            Advisor: <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a></p>
-        </div>
+    <header class="topbar">
+        <a class="brand" href="#top">Emmanuel O. Badmus</a>
+        <nav aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <a href="grid/" class="nav-accent">CAD Explorer ↗</a>
+        </nav>
     </header>
 
-    <nav class="site-nav" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a href="grid/">ACTIVSg500 Explorer</a>
-    </nav>
-
-    <main>
-        <section id="about">
-            <h2>About</h2>
-            <p>I am a Ph.D. researcher in Electrical Engineering at the University of Vermont, working in the GOAL Lab under the supervision of <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a>. My research develops mathematical models, optimization algorithms, and AI-driven tools that make power grids smarter, cleaner, and more resilient.</p>
-            <p>Beyond the lab, I serve as Chief Technical Adviser at <a href="https://pawatank.com/">PAWATANK</a>, guiding the design of solar-powered, NFC-enabled charging infrastructure for underserved communities in Africa.</p>
-            <p>My journey spans four institutions across three continents, giving me a global perspective on the energy challenges and opportunities facing the world today.</p>
-
-            <h3>News</h3>
-            <ul class="plain-list">
-                <li><strong>September 2026</strong>: Launched the <a href="grid/">ACTIVSg500 Power Flow CAD Explorer</a>, an interactive browser-based transmission grid simulator with exact AC-NR (Newton-Raphson), AC-FD, and DC-PF engines verified against MATPOWER 8.0.</li>
-                <li><strong>May 18, 2026</strong>: Started a graduate PhD internship at the National Laboratory of the Rockies (NLR), working with <a href="https://fengcong1992.github.io/">Dr. Cong Feng</a> on foundational models for power systems.</li>
-                <li><strong>August 23, 2025</strong>: Published my first paper on agentic AI in power systems: <a href="https://arxiv.org/abs/2508.17094">PowerChain: A Verifiable Agentic AI System for Automating Distribution Grid Analyses</a>.</li>
-                <li><strong>December 2024</strong>: Presented <a href="https://arxiv.org/abs/2403.18085">ANOCA: AC Network-aware Optimal Curtailment Approach for Dynamic Hosting Capacity</a> at the 63rd IEEE Conference on Decision and Control (CDC) in Milan, Italy.</li>
-            </ul>
+    <div class="page" id="top">
+        <section class="intro">
+            <img src="headshot.jpg" alt="Emmanuel O. Badmus" class="headshot">
+            <div>
+                <h1>Emmanuel O. Badmus</h1>
+                <p class="role">Power Systems &amp; AI Researcher</p>
+                <p>I am a Ph.D. researcher in Electrical Engineering at the University of Vermont, working in the GOAL Lab under <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a>. My work builds mathematical models, optimization algorithms, and AI-driven tools that make power grids smarter, cleaner, and more resilient.</p>
+                <p>Beyond the lab, I serve as Chief Technical Adviser at <a href="https://pawatank.com/">PAWATANK</a>, guiding the design of solar-powered, NFC-enabled charging infrastructure for underserved communities in Africa.</p>
+                <p>My journey spans four institutions across three continents, which gives me a global view of the energy challenges and opportunities facing the world today.</p>
+                <p class="now"><span>Now</span> PhD student, GOAL Lab, UVM &middot; Graduate research intern, National Laboratory of the Rockies</p>
+            </div>
         </section>
 
-        <section id="research">
-            <h2>Research</h2>
-            <p>Preprints and articles are also listed on my <a href="https://arxiv.org/a/badmus_e_1.html">arXiv profile</a>. Other writing is on <a href="https://www.wevolver.com/profile/emmanuel.badmus">Wevolver</a>.</p>
-            <p><a href="grid/">ACTIVSg500 CAD Grid Explorer</a>: an interactive transmission grid simulator for the 500-bus synthetic South Carolina grid, with in-browser AC Newton-Raphson, AC Fast-Decoupled, and DC power flow engines that match MATPOWER 8.0.</p>
+        <section id="about" class="block">
+            <h2><span class="num">01</span> News</h2>
+            <ol class="timeline">
+                <li><time>Sep 2026</time><span>Launched the <a href="grid/">ACTIVSg500 Power Flow CAD Explorer</a>, an interactive browser-based transmission grid simulator with exact AC-NR (Newton-Raphson), AC-FD, and DC-PF engines verified against MATPOWER 8.0.</span></li>
+                <li><time>May 2026</time><span>Started a graduate PhD internship at the National Laboratory of the Rockies (NLR), working with <a href="https://fengcong1992.github.io/">Dr. Cong Feng</a> on foundational models for power systems.</span></li>
+                <li><time>Aug 2025</time><span>Published my first paper on agentic AI in power systems: <a href="https://arxiv.org/abs/2508.17094">PowerChain: A Verifiable Agentic AI System for Automating Distribution Grid Analyses</a>.</span></li>
+                <li><time>Dec 2024</time><span>Presented <a href="https://arxiv.org/abs/2403.18085">ANOCA: AC Network-aware Optimal Curtailment Approach for Dynamic Hosting Capacity</a> at the 63rd IEEE Conference on Decision and Control (CDC), Milan, Italy.</span></li>
+            </ol>
+        </section>
+
+        <section id="research" class="block">
+            <h2><span class="num">02</span> Research</h2>
+            <p>My questions sit where grid operations meet optimization and learning. Three threads run through the work:</p>
+            <ul class="threads">
+                <li><strong>Agentic AI for grid analysis.</strong> Workflows that automate distribution studies and check every result against the physics. See <a href="https://arxiv.org/abs/2508.17094">PowerChain</a>.</li>
+                <li><strong>Hosting capacity.</strong> How much solar and DER a feeder can absorb, and how curtailment and network-aware optimization raise that limit. See <a href="https://arxiv.org/abs/2403.18085">ANOCA</a>.</li>
+                <li><strong>Inverter-based modeling.</strong> Compact equivalent circuits for inverters that keep steady-state analysis and optimization tractable.</li>
+            </ul>
+            <p class="cta">Try the <a href="grid/">ACTIVSg500 CAD Grid Explorer</a>: a 500-bus synthetic South Carolina grid with in-browser AC Newton-Raphson, AC Fast-Decoupled, and DC power flow engines matching MATPOWER 8.0. More preprints are on my <a href="https://arxiv.org/a/badmus_e_1.html">arXiv profile</a>; other writing is on <a href="https://www.wevolver.com/profile/emmanuel.badmus">Wevolver</a>.</p>
 
             <h3>Publications</h3>
-            <ul id="publications-list" class="plain-list">
+            <ul id="publications-list" class="pubs">
                 <li>
                     <strong>Powerchain: Automating distribution grid analysis with agentic AI workflows</strong> (2025)<br>
                     E. O. Badmus, P. Sang, D. Stamoulis, and A. Pandey<br>
@@ -90,62 +95,69 @@
             </ul>
         </section>
 
-        <section id="experience">
-            <h2>Experience</h2>
-            <ul class="plain-list">
-                <li><strong>Graduate Research Assistant</strong>, GOAL Lab, University of Vermont (2023 – Present)</li>
-                <li><strong>Chief Technical Adviser</strong>, <a href="https://pawatank.com/">PAWATANK</a>, Lagos, Nigeria (2024 – Present)</li>
-                <li><strong>Solar Engineer</strong>, K-Devs Technologies, Nigeria (2022)</li>
-                <li><strong>Graduate Engineer (Trainee)</strong>, Pacific Energy Company Limited, Nigeria (2021)</li>
-                <li><strong>Engineering Intern</strong>, Osun State Broadcasting Corporation, Nigeria (2019)</li>
+        <section id="experience" class="block">
+            <h2><span class="num">03</span> Experience</h2>
+            <ul class="dated">
+                <li><time>2023 – now</time><span><strong>Graduate Research Assistant</strong>, GOAL Lab, University of Vermont</span></li>
+                <li><time>2024 – now</time><span><strong>Chief Technical Adviser</strong>, <a href="https://pawatank.com/">PAWATANK</a>, Lagos, Nigeria</span></li>
+                <li><time>2022</time><span><strong>Solar Engineer</strong>, K-Devs Technologies, Nigeria</span></li>
+                <li><time>2021</time><span><strong>Graduate Engineer (Trainee)</strong>, Pacific Energy Company Limited, Nigeria</span></li>
+                <li><time>2019</time><span><strong>Engineering Intern</strong>, Osun State Broadcasting Corporation, Nigeria</span></li>
             </ul>
         </section>
 
-        <section id="education">
-            <h2>Education</h2>
-            <ul class="plain-list">
-                <li><strong>Ph.D. in Electrical Engineering</strong> (2023 – 2027, expected), University of Vermont, Burlington, VT. Advisor: <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a></li>
-                <li><strong>M.Eng. in Power Engineering</strong> (2021 – 2023), Wroclaw University of Science and Technology, Poland. Grade: 5.00/5.00</li>
-                <li><strong>M.Sc. in Electrical &amp; Electronic Engineering</strong> (2020 – 2022), University of Ibadan, Nigeria</li>
-                <li><strong>B.Eng. in Electrical &amp; Electronics Engineering</strong> (2015 – 2020), Federal University, Oye-Ekiti, Nigeria</li>
+        <section id="education" class="block">
+            <h2><span class="num">04</span> Education</h2>
+            <ul class="dated">
+                <li><time>2023 – 2027</time><span><strong>Ph.D. in Electrical Engineering</strong> (expected), University of Vermont, Burlington, VT. Advisor: <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a></span></li>
+                <li><time>2021 – 2023</time><span><strong>M.Eng. in Power Engineering</strong>, Wroclaw University of Science and Technology, Poland. Grade 5.00/5.00</span></li>
+                <li><time>2020 – 2022</time><span><strong>M.Sc. in Electrical &amp; Electronic Engineering</strong>, University of Ibadan, Nigeria</span></li>
+                <li><time>2015 – 2020</time><span><strong>B.Eng. in Electrical &amp; Electronics Engineering</strong>, Federal University, Oye-Ekiti, Nigeria</span></li>
             </ul>
         </section>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <h3>Research focus</h3>
-            <ul class="plain-list">
-                <li><strong>Agentic AI for power grids</strong>: verifiable workflow automation and LLM-driven grid analysis</li>
-                <li><strong>Hosting capacity analysis</strong>: solar and DER absorption margins</li>
-                <li><strong>Grid simulation and optimization</strong>: stability and dispatch algorithms</li>
-                <li><strong>Electrical power systems</strong>: power flow, dynamics, controls</li>
-                <li><strong>Multi-renewable integration</strong>: solar, wind, and storage at scale</li>
-                <li><strong>Circuit-based inverter modeling</strong>: equivalent circuit modeling</li>
-                <li><strong>Smart energy systems</strong>: demand response and control</li>
-            </ul>
-            <h3>Tools and platforms</h3>
-            <ul class="plain-list">
-                <li><strong>Electrical modeling</strong>: GridLab-D, PowerWorld, HOMER Pro, OpenDSS, ANSYS, MATLAB/Simulink</li>
-                <li><strong>Optimization and data</strong>: Pyomo, Pandas, NumPy, SciPy, Matplotlib</li>
-                <li><strong>Languages</strong>: Python, Julia, MATLAB</li>
-                <li><strong>Other</strong>: Git, GitHub, LaTeX, Markdown</li>
-            </ul>
+        <section id="skills" class="block">
+            <h2><span class="num">05</span> Skills</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Research focus</h3>
+                    <ul>
+                        <li>Agentic AI for power grids: verifiable workflow automation and LLM-driven grid analysis</li>
+                        <li>Hosting capacity: solar and DER absorption margins</li>
+                        <li>Grid simulation and optimization: stability and dispatch algorithms</li>
+                        <li>Electrical power systems: power flow, dynamics, controls</li>
+                        <li>Multi-renewable integration: solar, wind, and storage at scale</li>
+                        <li>Circuit-based inverter modeling</li>
+                        <li>Smart energy systems: demand response and control</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Tools and platforms</h3>
+                    <ul>
+                        <li>Electrical modeling: GridLab-D, PowerWorld, HOMER Pro, OpenDSS, ANSYS, MATLAB/Simulink</li>
+                        <li>Optimization and data: Pyomo, Pandas, NumPy, SciPy, Matplotlib</li>
+                        <li>Languages: Python, Julia, MATLAB</li>
+                        <li>Other: Git, GitHub, LaTeX, Markdown</li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <ul class="plain-list">
-                <li>Email: <a href="mailto:emmanuel.badmus@uvm.edu">emmanuel.badmus@uvm.edu</a></li>
-                <li>GitHub: <a href="https://github.com/emmanuelbadmus">github.com/emmanuelbadmus</a></li>
-                <li>LinkedIn: <a href="https://www.linkedin.com/in/emmanuel-badmus">linkedin.com/in/emmanuel-badmus</a></li>
-                <li>arXiv: <a href="https://arxiv.org/a/badmus_e_1.html">arxiv.org/a/badmus_e_1.html</a></li>
-                <li>ORCID: <a href="https://orcid.org/0000-0003-4815-1708">orcid.org/0000-0003-4815-1708</a></li>
+        <section id="contact" class="block">
+            <h2><span class="num">06</span> Contact</h2>
+            <ul class="contact">
+                <li><span>Email</span><a href="mailto:emmanuel.badmus@uvm.edu">emmanuel.badmus@uvm.edu</a></li>
+                <li><span>GitHub</span><a href="https://github.com/emmanuelbadmus">github.com/emmanuelbadmus</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/emmanuel-badmus">linkedin.com/in/emmanuel-badmus</a></li>
+                <li><span>arXiv</span><a href="https://arxiv.org/a/badmus_e_1.html">arxiv.org/a/badmus_e_1.html</a></li>
+                <li><span>ORCID</span><a href="https://orcid.org/0000-0003-4815-1708">orcid.org/0000-0003-4815-1708</a></li>
             </ul>
         </section>
-    </main>
+    </div>
 
-    <footer>
-        <p>Emmanuel O. Badmus</p>
+    <footer class="foot">
+        <span>Emmanuel O. Badmus</span>
+        <span>University of Vermont &middot; GOAL Lab</span>
     </footer>
 
     <script>
