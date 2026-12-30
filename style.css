@@ -1,636 +1,99 @@
-/* 
-   Emmanuel Badmus - Personal Website Style Sheet
-   Single-screen tabbed interface.
-   Uses system font stacks and respects system prefers-color-scheme.
-*/
-
-:root, html.theme-light {
-    --body-bg: #f3f4f6;
-    --bg-color: #ffffff;
-    --text-color: #1f2937;
-    --link-color: #154734;
-    --link-hover: #1b5e44;
-    --border-color: #e5e7eb;
-    --tab-hover-bg: #f9fafb;
-    --font-family: "Latin Modern Roman", Georgia, "Times New Roman", Times, serif;
-}
-
-html.theme-dark {
-    --body-bg: #090d16;
-    --bg-color: #111827;
-    --text-color: #f3f4f6;
-    --link-color: #4ade80;
-    --link-hover: #6ee7b7;
-    --border-color: #374151;
-    --tab-hover-bg: #1f2937;
-}
-
-/* Theme toggle button in sidebar */
-.theme-toggle-btn {
-    background: var(--tab-hover-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    padding: 0.3rem 0.65rem;
-    border-radius: 5px;
-    font-size: 0.78rem;
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.85rem;
-    transition: all 0.15s ease;
-}
-
-.theme-toggle-btn:hover {
-    border-color: var(--link-color);
-    background: var(--bg-color);
-}
-
-* {
-    box-sizing: border-box;
-}
+/* Plain personal homepage. One column, system fonts, no decoration. */
 
 body {
-    background-color: var(--body-bg);
-    color: var(--text-color);
-    font-family: var(--font-family);
-    line-height: 1.5;
-    margin: 0;
-    padding: 2rem 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 2rem 1.25rem 3rem;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #222;
+    background: #fff;
 }
 
-@media (min-width: 769px) and (min-height: 700px) {
-    body {
-        overflow: hidden;
-        height: 100vh;
-        padding: 0;
-    }
+a {
+    color: #1a4f8b;
 }
 
-/* Card Container layout */
-.card-container {
-    width: min(1150px, 94vw);
-    height: min(700px, calc(100vh - 3rem));
-    max-width: 95%;
-    max-height: 90vh;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    display: flex;
-    overflow: hidden;
-    background-color: var(--bg-color);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+a:hover {
+    color: #0d2e52;
 }
 
-/* Left Sidebar styling */
-.sidebar {
-    width: 300px;
-    flex-shrink: 0;
-    border-right: 1px solid var(--border-color);
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-y: auto;
+h1 {
+    font-size: 1.9rem;
+    font-weight: normal;
+    margin: 0 0 0.25rem;
 }
 
-.sidebar-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.profile-pic {
-    width: 140px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    margin-bottom: 1.25rem;
-    align-self: center;
-}
-
-.name {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0 0 0.25rem 0;
-    letter-spacing: -0.02em;
-}
-
-.title-tagline {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0 0 0.5rem 0;
-    opacity: 0.9;
-}
-
-.institution {
-    font-size: 0.85rem;
-    margin: 0 0 0.25rem 0;
-    opacity: 0.8;
-}
-
-.advisor {
-    font-size: 0.85rem;
-    margin: 0;
-    opacity: 0.8;
-}
-
-.contact-list {
-    list-style-type: none;
-    padding-left: 0;
-    margin: 2rem 0 0 0;
-    border-top: 1px solid var(--border-color);
-    padding-top: 1.25rem;
-}
-
-.contact-list li {
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-}
-
-.contact-list li:last-child {
-    margin-bottom: 0;
-}
-
-/* Right Content Area layout */
-.content-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    min-height: 0; /* Fix flex layout scaling/scrolling in Chrome */
-}
-
-/* Navigation tabs */
-.tab-nav {
-    display: flex;
-    border-bottom: 1px solid var(--border-color);
-    background-color: var(--bg-color);
-}
-
-.tab-link {
-    flex: 1;
-    white-space: nowrap;
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 1.25rem 1rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-color);
-    cursor: pointer;
-    opacity: 0.6;
-    transition: opacity 0.15s, border-color 0.15s, background-color 0.15s;
-    text-align: center;
-}
-
-.tab-link:hover {
-    opacity: 0.85;
-    background-color: var(--tab-hover-bg);
-}
-
-.tab-link.active {
-    opacity: 1;
-    border-bottom: 2px solid var(--link-color);
-}
-
-/* Tab Panels container and scrolling */
-.tab-content-container {
-    flex: 1;
-    overflow-y: auto; /* Allow scroll inside this container only */
-    padding: 2rem 2.25rem;
-    min-height: 0; /* Fix flex layout scaling/scrolling in Chrome */
-}
-
-.tab-panel {
-    display: none;
-}
-
-.tab-panel.active {
-    display: block;
-}
-
-/* Scrollbar styles for panels */
-.tab-content-container::-webkit-scrollbar,
-.sidebar::-webkit-scrollbar {
-    width: 6px;
-}
-
-.tab-content-container::-webkit-scrollbar-track,
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.tab-content-container::-webkit-scrollbar-thumb,
-.sidebar::-webkit-scrollbar-thumb {
-    background-color: var(--border-color);
-    border-radius: 3px;
-}
-
-/* Content typography inside tabs */
 h2 {
     font-size: 1.35rem;
-    font-weight: 600;
-    margin-top: 0;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.01em;
+    font-weight: normal;
+    margin: 2.5rem 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #ddd;
 }
 
 h3 {
     font-size: 1.1rem;
-    font-weight: 600;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
+    font-weight: bold;
+    margin: 1.5rem 0 0.5rem;
 }
 
 p {
-    margin: 0 0 1.25rem 0;
-    font-size: 0.95rem;
-    opacity: 0.9;
+    margin: 0 0 1rem;
 }
 
-a {
-    color: var(--link-color);
-    text-decoration: none;
-    transition: color 0.15s ease;
-}
-
-a:hover {
-    color: var(--link-hover);
-    text-decoration: underline;
-}
-
-ul {
-    padding-left: 1.25rem;
-    margin: 0 0 1.5rem 0;
-}
-
-li {
-    margin-bottom: 0.6rem;
-    font-size: 0.95rem;
-}
-
-/* Timeline specific styles */
-#experience ul {
-    list-style-type: none;
-    padding-left: 0;
-}
-
-#experience li {
-    margin-bottom: 1.25rem;
-    position: relative;
-}
-
-/* Shorter laptop/desktop windows: tighten spacing so the sidebar and tabs fit without clipping */
-@media (min-width: 769px) and (max-height: 820px) {
-    .sidebar {
-        padding: 1.25rem 1.5rem;
-    }
-
-    .profile-pic {
-        width: 110px;
-        height: 140px;
-        margin-bottom: 0.75rem;
-    }
-
-    .contact-list {
-        margin-top: 1rem;
-        padding-top: 0.75rem;
-    }
-
-    .contact-list li {
-        margin-bottom: 0.35rem;
-    }
-
-    .tab-link {
-        padding: 0.9rem 0.5rem;
-        font-size: 0.85rem;
-    }
-
-    .tab-content-container {
-        padding: 1.25rem 1.75rem;
-    }
-}
-
-/* Responsive Stacking Layout on Tablets / Mobile */
-@media (max-width: 768px) {
-    body {
-        overflow: auto;
-        height: auto;
-        padding: 1.5rem 1rem;
-        display: block;
-    }
-
-    .card-container {
-        flex-direction: column;
-        height: auto;
-        max-height: none;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-        padding: 1.5rem;
-        align-items: center;
-        text-align: center;
-        justify-content: flex-start; /* Reset space-between on mobile */
-    }
-
-    .sidebar-header {
-        align-items: center;
-    }
-
-    .profile-pic {
-        width: 120px;
-        height: 150px;
-    }
-
-    .contact-list {
-        width: 100%;
-        margin-top: 1.25rem;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem 1.5rem;
-        padding-top: 1rem;
-    }
-
-    .contact-list li {
-        margin-bottom: 0;
-    }
-
-    .tab-nav {
-        flex-wrap: wrap;
-    }
-
-    .tab-link {
-        padding: 1rem 0.5rem;
-        font-size: 0.85rem;
-    }
-
-    .tab-content-container {
-        overflow-y: visible;
-        padding: 1.5rem;
-        min-height: 0;
-    }
-}
-
-/* Custom logo emoji style */
-.uvm-logo-emoji {
-    height: 1.1em;
-    width: 1.036em; /* maintains the shield's 41.4:44 aspect ratio */
-    vertical-align: -0.15em;
-    margin-left: 0.2rem;
-    margin-right: 0.1rem;
-    display: inline-block;
-}
-
-/* NLR logo emoji style */
-.nlr-logo-emoji {
-    height: 0.85em;
-    width: 1.41em; /* maintains the logo's 116:70 aspect ratio (1.657 * 0.85 = 1.408) */
-    vertical-align: -0.08em;
-    margin-left: 0.2rem;
-    margin-right: 0.1rem;
-    display: inline-block;
-}
-
-/* arXiv logo emoji style */
-.arxiv-logo-emoji {
-    height: 0.75em;
-    width: 1.67em; /* maintains the logo's 246.978:111.119 aspect ratio (2.222 * 0.75 = 1.666) */
-    vertical-align: -0.05em;
-    margin-left: 0.2rem;
-    margin-right: 0.1rem;
-    display: inline-block;
-}
-
-/* CDC logo emoji style */
-.cdc-logo-emoji {
-    height: 0.85em;
-    width: 2.64em; /* maintains the logo's 310:100 aspect ratio (3.1 * 0.85 = 2.635) */
-    vertical-align: -0.08em;
-    margin-left: 0.2rem;
-    margin-right: 0.1rem;
-    display: inline-block;
-}
-
-/* PAWATANK logo emoji style */
-.pawatank-logo-emoji {
-    height: 0.85em;
-    width: 3.4em; /* maintains the logo's 240:60 aspect ratio (4 * 0.85 = 3.4) */
-    vertical-align: -0.08em;
-    margin-left: 0.2rem;
-    margin-right: 0.1rem;
-    display: inline-block;
-}
-
-/* Interactive Demo Card */
-.demo-card {
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1.1rem 1.25rem;
-    margin: 1.25rem 0 1.5rem 0;
-    background-color: var(--tab-hover-bg);
+.site-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.25rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    gap: 1.5rem;
+    align-items: flex-start;
 }
 
-.demo-card:hover {
-    border-color: var(--link-color);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.demo-card-body h3 {
-    margin: 0 0 0.35rem 0;
-    font-size: 1.05rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.demo-card-body p {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.45;
-    opacity: 0.85;
-}
-
-.demo-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    padding: 0.55rem 1rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--bg-color) !important;
-    background-color: var(--text-color);
-    text-decoration: none !important;
-    white-space: nowrap;
+.headshot {
+    width: 120px;
+    height: auto;
     flex-shrink: 0;
-    transition: opacity 0.15s, transform 0.1s;
 }
 
-.demo-btn:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-    text-decoration: none !important;
+.tagline {
+    margin: 0 0 0.5rem;
+    font-style: italic;
+}
+
+.site-nav {
+    margin: 1.5rem 0 0;
+    padding: 0.6rem 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+.site-nav a {
+    margin-right: 1rem;
+    white-space: nowrap;
+}
+
+.plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.plain-list li {
+    margin-bottom: 0.75rem;
+}
+
+footer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: #666;
 }
 
 @media (max-width: 600px) {
-    .demo-card {
+    .site-header {
         flex-direction: column;
-        align-items: flex-start;
     }
-    .demo-btn {
-        width: 100%;
+    .headshot {
+        width: 100px;
     }
-}
-
-
-/* Normal scrolling page layout (no fixed card) */
-body {
-    display: block;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
-    padding: 2rem 1rem 3rem;
-}
-
-.card-container {
-    width: min(1000px, 100%);
-    max-width: 100%;
-    height: auto;
-    max-height: none;
-    flex-direction: column;
-    overflow: visible;
-    border: none;
-    border-radius: 0;
-    background-color: transparent;
-    box-shadow: none;
-    margin: 0 auto;
-}
-
-/* Header: photo | name and details | contact links */
-.sidebar {
-    width: 100%;
-    flex-shrink: initial;
-    overflow-y: visible;
-    border: none;
-    border-radius: 0;
-    padding: 1.75rem 0 1rem;
-    background-color: transparent;
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 2rem;
-    row-gap: 0.25rem;
-    align-items: start;
-    text-align: left;
-}
-
-.sidebar-header {
-    display: contents;
-}
-
-.profile-pic {
-    grid-column: 1;
-    grid-row: 1 / span 5;
-    width: 150px;
-    height: 190px;
-    margin: 0;
-    align-self: start;
-}
-
-.name {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    margin: 0;
-}
-
-.title-tagline { grid-column: 2; grid-row: 2; margin: 0; }
-.institution   { grid-column: 2; grid-row: 3; margin: 0; }
-.advisor       { grid-column: 2; grid-row: 4; margin: 0; }
-
-.contact-list {
-    grid-column: 3;
-    grid-row: 1 / span 5;
-    margin: 0;
-    padding: 0;
-    border-top: none;
-}
-
-.contact-list li {
-    margin-bottom: 0.45rem;
-}
-
-.theme-toggle-btn {
-    grid-column: 2;
-    grid-row: 5;
-    justify-self: start;
-    margin-top: 0.75rem;
-}
-
-.content-area {
-    height: auto;
-    overflow: visible;
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-}
-
-.tab-nav {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background-color: var(--body-bg);
-}
-
-.tab-content-container {
-    overflow: visible;
-    flex: none;
-    padding: 1.75rem 2rem 2.5rem;
-}
-
-@media (max-width: 768px) {
-    .sidebar {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-        padding: 1.5rem;
-    }
-    .sidebar > * {
-        grid-column: 1 !important;
-        grid-row: auto !important;
-    }
-    .profile-pic {
-        width: 120px;
-        height: 150px;
-    }
-    .contact-list {
-        justify-self: stretch;
-    }
-}
-
-/* Plain page: one background color for the whole site */
-body {
-    background-color: var(--body-bg);
 }

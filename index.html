@@ -6,315 +6,151 @@
     <title>Emmanuel O. Badmus | Power Systems &amp; AI Researcher</title>
     <meta name="description" content="Emmanuel O. Badmus, Ph.D. researcher in power systems optimization, distributed energy resources, and AI/ML at the University of Vermont.">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-roman.css" />
-    <link rel="stylesheet" href="style.css?v=1.2.0">
-    <script>
-        (function() {
-            const hour = new Date().getHours();
-            // Daytime (6:00 AM to 6:59 PM): Light mode (default)
-            // Nighttime (7:00 PM to 5:59 AM): Dark mode
-            const isDaytime = (hour >= 6 && hour < 19);
-            const saved = localStorage.getItem('user-theme');
-            const theme = saved || (isDaytime ? 'light' : 'dark');
-            document.documentElement.className = 'theme-' + theme;
-        })();
-    </script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Reusable SVG Symbols -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-        <symbol id="uvm-shield" viewBox="0 0 41.4357 44">
-            <path d="M0 0V16.8375C0 22.4368 2.77826 28.2347 8.25539 34.0722C13.5341 39.6715 19.2493 43.1264 20.321 43.7617L20.7179 44L21.1147 43.7617C22.2261 43.1264 27.9413 39.7112 33.1803 34.0722C38.6575 28.2347 41.4357 22.4368 41.4357 16.8375V0H0Z" fill="#154734"/>
-            <path d="M32.3468 11.4765H30.1242L24.7662 27.0433H26.3141V31.6101H15.2804V27.0433H16.8283L11.4702 11.4765H9.24763V6.90975H17.5824V11.4765H16.0345L20.7972 25.4152L25.5996 11.4765H24.0518V6.90975H32.3865V11.4765H32.3468Z" fill="#ffffff"/>
-        </symbol>
-        <symbol id="nlr-logo" viewBox="0 0 116 70">
-            <path d="M41.56 64.34c.09-.17.19-.31.25-.42.07-.11.16-.25.29-.41l10.9-16.41c1.03-1.35 2.51-2.34 4.16-2.78l6.41-1.7 9.16-10.16c1.45-1.96 3.77-3.13 6.2-3.13h1.07L59.76 1.17c-.4-.57-1.25-.58-1.66-.02l-4.73 11.06c-.05.12-.12.23-.22.31-.1.09-.23.16-.36.2l-4.96 1.57c-.45.14-.84.45-1.08.86l-4.85 8.25c-.57.98-1.87 1.25-2.79.59l-5.31-3.82c-.46-.33-1.11-.22-1.44.25L1.22 66.89c-.47.68.02 1.6.84 1.6h38.69c-.18-1.42.09-2.87.8-4.15ZM45.71 28.02l4.82-8.09c.25-.43.65-.75 1.13-.9l2.85-.9c.87-.27 1.66-.71 2.36-1.31.75-.65 1.33-1.45 1.73-2.38l.73-1.7.1-.13c.25-.61 1.07-.7 1.45-.16l7.37 10.26c.32.45.12 1.08-.4 1.27l-1.86.05c-.57.01-1.12.11-1.66.29l-13.32 4.6c-.8.29-1.66.43-2.51.4l-2.03-.04c-.65.01-1.07-.7-.74-1.26ZM35.91 38.61c-.17.02-.33.09-.46.21l-15.41 13.45c-.76.66-1.85-.29-1.29-1.13l15.11-22.79c.26-.39.78-.5 1.17-.26l7.01 4.4c.11.07.24.1.38.09l1.7-.15c.78-.05 1.23.88.69 1.46l-3.61 3.87c-.14.15-.33.24-.53.27l-4.76.59Z" fill="#003b6d"/>
-            <circle cx="94.94" cy="12.1" r="7.3" fill="#e69200"/>
-            <path d="M114.74 67.09l-12.02-31.53c-.11-.22-.29-.37-.5-.43-.07-.02-.14-.03-.22-.03h-23.07c-.61 0-1.18.29-1.55.78l-9.97 11.26c-.26.35-.63.6-1.06.72l-7.72 2.04c-.41.11-.78.35-1.04.69l-9.15 13.78c-.71 1.28-.98 2.73-.79 4.15h43.64c9.59 0 18.93 0 22.47-.01.72 0 1.22-.72.97-1.4Z" fill="#007fcd"/>
-        </symbol>
-        <symbol id="arxiv-logo" viewBox="0 0 246.978 111.119">
-            <path d="M427.571,255.154c1.859,0,3.1,1.24,3.985,3.453,1.062-2.213,2.568-3.453,4.694-3.453h14.878a4.062,4.062,0,0,1,4.074,4.074v7.828c0,2.656-1.327,4.074-4.074,4.074-2.656,0-4.074-1.418-4.074-4.074V263.3H436.515a2.411,2.411,0,0,0-2.656,2.745v27.188h10.007c2.658,0,4.074,1.329,4.074,4.074s-1.416,4.074-4.074,4.074h-26.39c-2.659,0-3.986-1.328-3.986-4.074s1.327-4.074,3.986-4.074h8.236V263.3h-7.263c-2.656,0-3.985-1.329-3.985-4.074,0-2.658,1.329-4.074,3.985-4.074Z" transform="translate(-358.165 -222.27)" fill="#7c7469"/>
-            <path d="M539.233,255.154c2.656,0,4.074,1.416,4.074,4.074v34.007h10.1c2.746,0,4.074,1.329,4.074,4.074s-1.328,4.074-4.074,4.074H524.8c-2.656,0-4.074-1.328-4.074-4.074s1.418-4.074,4.074-4.074h10.362V263.3h-8.533c-2.744,0-4.073-1.329-4.073-4.074,0-2.658,1.329-4.074,4.073-4.074Zm4.22-17.615a5.859,5.859,0,1,1-5.819-5.819A5.9,5.9,0,0,1,543.453,237.539Z" transform="translate(-358.165 -222.27)" fill="#7c7469"/>
-            <path d="M605.143,259.228a4.589,4.589,0,0,1-.267,1.594L590,298.9a3.722,3.722,0,0,1-3.721,2.48h-5.933a3.689,3.689,0,0,1-3.808-2.48l-15.055-38.081a3.23,3.23,0,0,1-.355-1.594,4.084,4.084,0,0,1,4.164-4.074,3.8,3.8,0,0,1,3.718,2.656l14.348,36.134,13.9-36.134a3.8,3.8,0,0,1,3.72-2.656A4.084,4.084,0,0,1,605.143,259.228Z" transform="translate(-358.165 -222.27)" fill="#7c7469"/>
-            <path d="M486.149,277.877l-32.741,38.852c-1.286,1.372-2.084,3.777-1.365,5.5a4.705,4.705,0,0,0,4.4,2.914,4.191,4.191,0,0,0,3.16-1.563l40.191-42.714a4.417,4.417,0,0,0,.042-6.042Z" transform="translate(-358.165 -222.27)" fill="#aa142d"/>
-            <path d="M486.149,277.877l31.187-38.268c1.492-1.989,2.2-3.03,1.492-4.723a5.142,5.142,0,0,0-4.481-3.161h0a4.024,4.024,0,0,0-3.008,1.108L472.711,274.6a4.769,4.769,0,0,0,.015,6.53L520.512,332.2a3.913,3.913,0,0,0,3.137,1.192,4.394,4.394,0,0,0,4.027-2.818c.719-1.727-.076-3.438-1.4-5.23l-40.124-47.464" transform="translate(-358.165 -222.27)" fill="#7c7469"/>
-            <path d="M499.833,274.828,453.169,224.4s-1.713-2.08-3.524-2.124a4.607,4.607,0,0,0-4.338,2.788c-.705,1.692-.2,2.88,1.349,5.1l40.093,48.422" transform="translate(-358.165 -222.27)" fill="#aa142d"/>
-            <path d="M390.61,255.154c5.018,0,8.206,3.312,8.206,8.4v37.831H363.308a4.813,4.813,0,0,1-5.143-4.929V283.427a8.256,8.256,0,0,1,7-8.148l25.507-3.572v-8.4H362.306a4.014,4.014,0,0,1-4.141-4.074c0-2.87,2.143-4.074,4.355-4.074Zm.059,38.081V279.942l-24.354,3.4v9.9Z" transform="translate(-358.165 -222.27)" fill="#7c7469"/>
-        </symbol>
-        <symbol id="cdc-logo" viewBox="0 0 310 100">
-            <defs>
-                <linearGradient id="cdc-bars-grad" x1="10" y1="0" x2="250" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#7cb342"/>
-                    <stop offset="35%" stop-color="#4caf50"/>
-                    <stop offset="70%" stop-color="#00796b"/>
-                    <stop offset="100%" stop-color="#1a237e"/>
-                </linearGradient>
-            </defs>
-            <g fill="url(#cdc-bars-grad)">
-                <rect x="10" y="55" width="2.2" height="45" />
-                <rect x="14" y="55" width="2.2" height="45" />
-                <rect x="18" y="80" width="2.2" height="20" />
-                <rect x="22" y="62" width="2.2" height="38" />
-                <rect x="26" y="48" width="2.2" height="52" />
-                <rect x="30" y="55" width="2.2" height="45" />
-                <rect x="34" y="25" width="2.2" height="75" />
-                <rect x="38" y="48" width="2.2" height="52" />
-                <rect x="42" y="35" width="2.2" height="65" />
-                <rect x="46" y="0" width="2.2" height="100" />
-                <rect x="50" y="12" width="2.2" height="88" />
-                <rect x="54" y="7" width="2.2" height="93" />
-                <rect x="58" y="3" width="2.2" height="97" />
-                <rect x="62" y="10" width="2.2" height="90" />
-                <rect x="66" y="65" width="2.2" height="35" />
-                <rect x="70" y="25" width="2.2" height="75" />
-                <rect x="74" y="40" width="2.2" height="60" />
-                <rect x="78" y="45" width="2.2" height="55" />
-                <rect x="82" y="53" width="2.2" height="47" />
-                <rect x="86" y="65" width="2.2" height="35" />
-                <rect x="90" y="55" width="2.2" height="45" />
-                <rect x="94" y="60" width="2.2" height="40" />
-                <rect x="98" y="55" width="2.2" height="45" />
-                <rect x="102" y="55" width="2.2" height="45" />
-            </g>
-            <text x="120" y="62" font-family="Georgia, serif" font-weight="bold" font-size="44" fill="url(#cdc-bars-grad)">CDC</text>
-            <text x="215" y="62" font-family="Georgia, serif" font-weight="bold" font-size="44" fill="currentColor">•2024</text>
-            <text x="120" y="93" font-family="Georgia, serif" font-size="24" fill="currentColor" letter-spacing="0.33em">MILANO</text>
-        </symbol>
-        <symbol id="pawatank-logo" viewBox="0 0 240 60">
-            <path d="M 197, 6 L 97, 34 L 110, 34 L 27, 57 L 138, 29 L 126, 29 Z" fill="#e69200"/>
-            <path d="M 200, 5 L 100, 33 L 113, 33 L 30, 56 L 141, 28 L 129, 28 Z" fill="currentColor"/>
-            <text x="92" y="40" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="30" fill="currentColor" letter-spacing="0.05em">PAWA</text>
-            <text x="148" y="40" text-anchor="start" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="30" fill="currentColor" letter-spacing="0.05em">TANK</text>
-        </symbol>
-    </svg>
-    <div class="card-container">
-        <!-- LEFT COLUMN: SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <img src="headshot.jpg" alt="Emmanuel O. Badmus" class="profile-pic">
-                <h1 class="name">Emmanuel O. Badmus</h1>
-                <p class="title-tagline">Power Systems &amp; AI Researcher</p>
-                <p class="institution">Ph.D. Researcher @ UVM<svg class="uvm-logo-emoji" aria-hidden="true"><use href="#uvm-shield"></use></svg></p>
-                <p class="advisor">Advisor: <a href="https://www.amrit-pandey.com/" target="_blank" rel="noopener noreferrer">Dr. Amritanshu Pandey</a></p>
-            </div>
-            
-            <ul class="contact-list">
-                <li><strong>Email</strong>: <a href="mailto:emmanuel.badmus@uvm.edu">emmanuel.badmus@uvm.edu</a></li>
-                <li><strong>GitHub</strong>: <a href="https://github.com/emmanuelbadmus" target="_blank" rel="noopener noreferrer">github.com/emmanuelbadmus</a></li>
-                <li><strong>LinkedIn</strong>: <a href="https://www.linkedin.com/in/emmanuel-badmus" target="_blank" rel="noopener noreferrer">linkedin.com/in/emmanuel-badmus</a></li>
-                <li><strong>arXiv</strong>: <a href="https://arxiv.org/a/badmus_e_1.html" target="_blank" rel="noopener noreferrer">arxiv.org/a/badmus_e_1.html</a></li>
-                <li><strong>ORCID</strong>: <a href="https://orcid.org/0000-0003-4815-1708" target="_blank" rel="noopener noreferrer">orcid.org/0000-0003-4815-1708</a></li>
-                <li style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-color);">
-                    <strong>Live Tool</strong>:<br>
-                    <a href="https://emmanuelbadmus.github.io/grid/" target="_blank" rel="noopener noreferrer" style="font-weight: 700;">⚡ CAD Grid Explorer ↗</a>
+    <header class="site-header">
+        <img src="headshot.jpg" alt="Emmanuel O. Badmus" class="headshot">
+        <div>
+            <h1>Emmanuel O. Badmus</h1>
+            <p class="tagline">Power Systems &amp; AI Researcher</p>
+            <p>Ph.D. Researcher, Electrical Engineering, University of Vermont<br>
+            Advisor: <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a></p>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="grid/">ACTIVSg500 Explorer</a>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>About</h2>
+            <p>I am a Ph.D. researcher in Electrical Engineering at the University of Vermont, working in the GOAL Lab under the supervision of <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a>. My research develops mathematical models, optimization algorithms, and AI-driven tools that make power grids smarter, cleaner, and more resilient.</p>
+            <p>Beyond the lab, I serve as Chief Technical Adviser at <a href="https://pawatank.com/">PAWATANK</a>, guiding the design of solar-powered, NFC-enabled charging infrastructure for underserved communities in Africa.</p>
+            <p>My journey spans four institutions across three continents, giving me a global perspective on the energy challenges and opportunities facing the world today.</p>
+
+            <h3>News</h3>
+            <ul class="plain-list">
+                <li><strong>September 2026</strong>: Launched the <a href="grid/">ACTIVSg500 Power Flow CAD Explorer</a>, an interactive browser-based transmission grid simulator with exact AC-NR (Newton-Raphson), AC-FD, and DC-PF engines verified against MATPOWER 8.0.</li>
+                <li><strong>May 18, 2026</strong>: Started a graduate PhD internship at the National Laboratory of the Rockies (NLR), working with <a href="https://fengcong1992.github.io/">Dr. Cong Feng</a> on foundational models for power systems.</li>
+                <li><strong>August 23, 2025</strong>: Published my first paper on agentic AI in power systems: <a href="https://arxiv.org/abs/2508.17094">PowerChain: A Verifiable Agentic AI System for Automating Distribution Grid Analyses</a>.</li>
+                <li><strong>December 2024</strong>: Presented <a href="https://arxiv.org/abs/2403.18085">ANOCA: AC Network-aware Optimal Curtailment Approach for Dynamic Hosting Capacity</a> at the 63rd IEEE Conference on Decision and Control (CDC) in Milan, Italy.</li>
+            </ul>
+        </section>
+
+        <section id="research">
+            <h2>Research</h2>
+            <p>Preprints and articles are also listed on my <a href="https://arxiv.org/a/badmus_e_1.html">arXiv profile</a>. Other writing is on <a href="https://www.wevolver.com/profile/emmanuel.badmus">Wevolver</a>.</p>
+            <p><a href="grid/">ACTIVSg500 CAD Grid Explorer</a>: an interactive transmission grid simulator for the 500-bus synthetic South Carolina grid, with in-browser AC Newton-Raphson, AC Fast-Decoupled, and DC power flow engines that match MATPOWER 8.0.</p>
+
+            <h3>Publications</h3>
+            <ul id="publications-list" class="plain-list">
+                <li>
+                    <strong>Powerchain: Automating distribution grid analysis with agentic AI workflows</strong> (2025)<br>
+                    E. O. Badmus, P. Sang, D. Stamoulis, and A. Pandey<br>
+                    <em>arXiv preprint arXiv:2508.17094</em>, <a href="https://arxiv.org/pdf/2508.17094">PDF</a>
+                </li>
+                <li>
+                    <strong>Two-Stage Bidirectional Inverter Equivalent Circuit Model for Distribution Grid Steady-State Analysis and Optimization</strong> (2026)<br>
+                    E. O. Badmus and A. Pandey<br>
+                    <em>IEEE Transactions on Power Systems</em>, doi: 10.1109/TPWRS.2026.3656315, <a href="https://ieeexplore.ieee.org/abstract/document/11364329">IEEE Xplore</a>
+                </li>
+                <li>
+                    <strong>Anoca: AC network-aware optimal curtailment approach for dynamic hosting capacity</strong> (2024)<br>
+                    E. O. Badmus and A. Pandey<br>
+                    <em>2024 IEEE 63rd Conference on Decision and Control (CDC)</em>, <a href="https://doi.org/10.1109/CDC56724.2024.10886763">Publisher Link</a>
+                </li>
+                <li>
+                    <strong>Strengthening the Nigerian grid: Impact of SCR thresholds on synchronous condenser allocation for inverter-based generation integration</strong> (2024)<br>
+                    S. O. Sanni, O. O. Mohammed, A. I. Abdullateef, E. O. Badmus, and F. I. Bawonda<br>
+                    <em>2024 IEEE Power and Energy Conference at Illinois (PECI)</em>, <a href="https://doi.org/10.1109/PECI61370.2024.10525253">Publisher Link</a>
+                </li>
+                <li>
+                    <strong>Design and techno-economic analysis of impact of renewable energy on grid-connected power systems: Kakuri community, Nigeria as a case study</strong> (2022)<br>
+                    E. O. Badmus, O. P. Odekunle, and S. O. Omole<br>
+                    <em>Preprint</em>, <a href="https://doi.org/10.21203/rs.3.rs-2271994/v1">Preprint Link</a>
+                </li>
+                <li>
+                    <strong>Smart fingerprint biometric and RFID time-based attendance management system</strong> (2021)<br>
+                    E. O. Badmus, O. Odekunle, and D. Oyewobi<br>
+                    <em>European Journal of Electrical Engineering and Computer Science</em>, <a href="https://doi.org/10.24018/ejece.2021.5.4.339">Publisher Link</a>
+                </li>
+                <li>
+                    <strong>Wireless speed control for induction motor</strong> (2020)<br>
+                    E. O. Badmus and R. B. Wakeel<br>
+                    <em>American International Journal of Sciences and Engineering Research</em>, <a href="https://doi.org/10.46545/aijser.v3i1.321">Publisher Link</a>
                 </li>
             </ul>
-            <button id="theme-toggle-btn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Light / Dark mode">☀️ Light Mode</button>
-        </aside>
+        </section>
 
-        <!-- RIGHT COLUMN: MAIN CONTENT (TABBED) -->
-        <main class="content-area">
-            <nav class="tab-nav">
-                <button class="tab-link active" onclick="openTab(event, 'about')">About</button>
-                <button class="tab-link" onclick="openTab(event, 'research')">Research</button>
-                <button class="tab-link" onclick="openTab(event, 'experience')">Experience</button>
-                <button class="tab-link" onclick="openTab(event, 'skills')">Skills</button>
-                <a href="https://emmanuelbadmus.github.io/grid/" target="_blank" rel="noopener noreferrer" class="tab-link tab-external-link" title="Open ACTIVSg500 Power Flow CAD Explorer in a new tab">⚡ CAD Explorer ↗</a>
-            </nav>
+        <section id="experience">
+            <h2>Experience</h2>
+            <ul class="plain-list">
+                <li><strong>Graduate Research Assistant</strong>, GOAL Lab, University of Vermont (2023 – Present)</li>
+                <li><strong>Chief Technical Adviser</strong>, <a href="https://pawatank.com/">PAWATANK</a>, Lagos, Nigeria (2024 – Present)</li>
+                <li><strong>Solar Engineer</strong>, K-Devs Technologies, Nigeria (2022)</li>
+                <li><strong>Graduate Engineer (Trainee)</strong>, Pacific Energy Company Limited, Nigeria (2021)</li>
+                <li><strong>Engineering Intern</strong>, Osun State Broadcasting Corporation, Nigeria (2019)</li>
+            </ul>
+        </section>
 
-            <div class="tab-content-container">
-                <!-- TAB: ABOUT -->
-                <div id="about" class="tab-panel active">
-                    <h2>About Me</h2>
-                    <p>
-                        I am a Ph.D. researcher in Electrical Engineering at the <strong>University of Vermont<svg class="uvm-logo-emoji" aria-hidden="true"><use href="#uvm-shield"></use></svg></strong>, working in the <strong>GOAL LAB</strong> under the supervision of <a href="https://www.amrit-pandey.com/" target="_blank" rel="noopener noreferrer">Dr. Amritanshu Pandey</a>. My research develops mathematical models, optimization algorithms, and AI-driven tools that make power grids smarter, cleaner, and more resilient.
-                    </p>
-                    <p>
-                        Beyond the lab, I serve as Chief Technical Adviser at <strong><a href="https://pawatank.com/" target="_blank" rel="noopener noreferrer"><span style="white-space: nowrap;">PAWATANK<svg class="pawatank-logo-emoji" style="height: 0.85em; width: 3.4em; vertical-align: -0.08em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem; color: var(--text-color);" aria-hidden="true"><use href="#pawatank-logo"></use></svg></span></a></strong>, guiding the design of solar-powered, NFC-enabled charging infrastructure for underserved communities in Africa.
-                    </p>
-                    <p>
-                        My journey spans four institutions across three continents, giving me a global perspective on the energy challenges and opportunities facing the world today.
-                    </p>
+        <section id="education">
+            <h2>Education</h2>
+            <ul class="plain-list">
+                <li><strong>Ph.D. in Electrical Engineering</strong> (2023 – 2027, expected), University of Vermont, Burlington, VT. Advisor: <a href="https://www.amrit-pandey.com/">Dr. Amritanshu Pandey</a></li>
+                <li><strong>M.Eng. in Power Engineering</strong> (2021 – 2023), Wroclaw University of Science and Technology, Poland. Grade: 5.00/5.00</li>
+                <li><strong>M.Sc. in Electrical &amp; Electronic Engineering</strong> (2020 – 2022), University of Ibadan, Nigeria</li>
+                <li><strong>B.Eng. in Electrical &amp; Electronics Engineering</strong> (2015 – 2020), Federal University, Oye-Ekiti, Nigeria</li>
+            </ul>
+        </section>
 
-                    <!-- Featured CAD Tool Banner on Main Landing Page -->
-                    <div class="demo-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-                        <div class="demo-card-body">
-                            <h3 style="margin-top: 0; font-size: 1.05rem;">⚡ Featured CAD Tool: ACTIVSg500 Power Flow Explorer</h3>
-                            <p>
-                                Interactive transmission simulator for the 500-bus synthetic South Carolina grid with exact in-browser <strong>AC-NR</strong>, <strong>AC-FD</strong>, and <strong>DC-PF</strong> engines verified against MATPOWER 8.0.
-                            </p>
-                        </div>
-                        <a href="https://emmanuelbadmus.github.io/grid/" target="_blank" rel="noopener noreferrer" class="demo-btn">
-                            Launch Live CAD ↗
-                        </a>
-                    </div>
-                    
-                    <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Latest News</h3>
-                    <ul class="news-list" style="list-style-type: none; padding-left: 0; margin-bottom: 0;">
-                        <li style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            <strong>September 2026</strong>: Launched the <a href="https://emmanuelbadmus.github.io/grid/" target="_blank" rel="noopener noreferrer">ACTIVSg500 Power Flow CAD Explorer ↗</a> — an interactive browser-based transmission grid simulator with exact AC-NR (Newton-Raphson), AC-FD, and DC-PF engines verified against MATPOWER 8.0.
-                        </li>
-                        <li style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            <strong>May 18, 2026</strong>: Started graduate PhD internship at the National Laboratory of the Rockies <span style="white-space: nowrap;">(NLR)<svg class="nlr-logo-emoji" style="height: 0.85em; width: 1.41em; vertical-align: -0.08em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem;" aria-hidden="true"><use href="#nlr-logo"></use></svg>,</span> working closely with <a href="https://fengcong1992.github.io/" target="_blank" rel="noopener noreferrer">Dr. Cong Feng</a> (<a href="https://research-hub.nlr.gov/en/persons/cong-feng/" target="_blank" rel="noopener noreferrer">NLR Profile</a>) on developing foundational models for power systems.
-                        </li>
-                        <li style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            <strong>August 23, 2025</strong>: Published my first paper on agentic AI in power systems on <span style="white-space: nowrap;">arXiv<svg class="arxiv-logo-emoji" style="height: 0.75em; width: 1.67em; vertical-align: -0.05em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem;" aria-hidden="true"><use href="#arxiv-logo"></use></svg>:</span> <a href="https://arxiv.org/abs/2508.17094" target="_blank" rel="noopener noreferrer">PowerChain: A Verifiable Agentic AI System for Automating Distribution Grid Analyses</a>.
-                        </li>
-                        <li style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            <strong>December 2024</strong>: Presented <a href="https://arxiv.org/abs/2403.18085" target="_blank" rel="noopener noreferrer">ANOCA: AC Network-aware Optimal Curtailment Approach for Dynamic Hosting Capacity</a> (<a href="https://arxiv.org/pdf/2403.18085" target="_blank" rel="noopener noreferrer">PDF</a>) at the 63rd IEEE <span style="white-space: nowrap;">Conference on Decision and Control (CDC)<svg class="cdc-logo-emoji" style="height: 0.85em; width: 2.64em; vertical-align: -0.08em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem; color: var(--text-color);" aria-hidden="true"><use href="#cdc-logo"></use></svg></span> in Milan, Italy.
-                        </li>
-                    </ul>
-                </div>
+        <section id="skills">
+            <h2>Skills</h2>
+            <h3>Research focus</h3>
+            <ul class="plain-list">
+                <li><strong>Agentic AI for power grids</strong>: verifiable workflow automation and LLM-driven grid analysis</li>
+                <li><strong>Hosting capacity analysis</strong>: solar and DER absorption margins</li>
+                <li><strong>Grid simulation and optimization</strong>: stability and dispatch algorithms</li>
+                <li><strong>Electrical power systems</strong>: power flow, dynamics, controls</li>
+                <li><strong>Multi-renewable integration</strong>: solar, wind, and storage at scale</li>
+                <li><strong>Circuit-based inverter modeling</strong>: equivalent circuit modeling</li>
+                <li><strong>Smart energy systems</strong>: demand response and control</li>
+            </ul>
+            <h3>Tools and platforms</h3>
+            <ul class="plain-list">
+                <li><strong>Electrical modeling</strong>: GridLab-D, PowerWorld, HOMER Pro, OpenDSS, ANSYS, MATLAB/Simulink</li>
+                <li><strong>Optimization and data</strong>: Pyomo, Pandas, NumPy, SciPy, Matplotlib</li>
+                <li><strong>Languages</strong>: Python, Julia, MATLAB</li>
+                <li><strong>Other</strong>: Git, GitHub, LaTeX, Markdown</li>
+            </ul>
+        </section>
 
-                <!-- TAB: RESEARCH -->
-                <div id="research" class="tab-panel">
-                    <h2>Publications &amp; Research</h2>
-                    <p>You can also view my preprints and articles on my <a href="https://arxiv.org/a/badmus_e_1.html" target="_blank" rel="noopener noreferrer">arXiv Profile</a>.</p>
-                    <p>You can see some of my other writings outside academics here: <a href="https://www.wevolver.com/profile/emmanuel.badmus" target="_blank" rel="noopener noreferrer">wevolver.com/profile/emmanuel.badmus</a></p>
+        <section id="contact">
+            <h2>Contact</h2>
+            <ul class="plain-list">
+                <li>Email: <a href="mailto:emmanuel.badmus@uvm.edu">emmanuel.badmus@uvm.edu</a></li>
+                <li>GitHub: <a href="https://github.com/emmanuelbadmus">github.com/emmanuelbadmus</a></li>
+                <li>LinkedIn: <a href="https://www.linkedin.com/in/emmanuel-badmus">linkedin.com/in/emmanuel-badmus</a></li>
+                <li>arXiv: <a href="https://arxiv.org/a/badmus_e_1.html">arxiv.org/a/badmus_e_1.html</a></li>
+                <li>ORCID: <a href="https://orcid.org/0000-0003-4815-1708">orcid.org/0000-0003-4815-1708</a></li>
+            </ul>
+        </section>
+    </main>
 
-                    <!-- Interactive Tools / Software Demo Card -->
-                    <div class="demo-card">
-                        <div class="demo-card-body">
-                            <h3 style="margin-top: 0;">⚡ Interactive Tool: ACTIVSg500 CAD Grid Explorer</h3>
-                            <p>
-                                Interactive transmission grid simulator for the 500-bus synthetic South Carolina grid. Features exact in-browser <strong>AC Newton-Raphson</strong>, <strong>AC Fast-Decoupled</strong>, and <strong>DC-PF</strong> engines with 0.0000% error vs MATPOWER 8.0.
-                            </p>
-                        </div>
-                        <a href="grid/" target="_blank" rel="noopener noreferrer" class="demo-btn">
-                            Launch Explorer &rarr;
-                        </a>
-                    </div>
-                    <ul id="publications-list">
-                        <!-- Fallback static items (OpenAlex will load latest dynamically) -->
-                        <li>
-                            <strong>Powerchain: Automating distribution grid analysis with agentic AI workflows</strong> (2025)<br>
-                            E. O. Badmus, P. Sang, D. Stamoulis, and A. Pandey<br>
-                            <em>arXiv preprint arXiv:2508.17094</em>, <a href="https://arxiv.org/pdf/2508.17094" target="_blank" rel="noopener noreferrer">PDF</a>
-                        </li>
-                        <li>
-                            <strong>Two-Stage Bidirectional Inverter Equivalent Circuit Model for Distribution Grid Steady-State Analysis and Optimization</strong> (2026)<br>
-                            E. O. Badmus and A. Pandey<br>
-                            <em>IEEE Transactions on Power Systems, doi: 10.1109/TPWRS.2026.3656315</em>, <a href="https://ieeexplore.ieee.org/abstract/document/11364329" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
-                        </li>
-                        <li>
-                            <strong>Anoca: AC network-aware optimal curtailment approach for dynamic hosting capacity</strong> (2024)<br>
-                            E. O. Badmus and A. Pandey<br>
-                            <em>2024 IEEE 63rd <span style="white-space: nowrap;">Conference on Decision and Control (CDC)<svg class="cdc-logo-emoji" style="height: 0.85em; width: 2.64em; vertical-align: -0.08em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem; color: var(--text-color);" aria-hidden="true"><use href="#cdc-logo"></use></svg></span></em>, <a href="https://doi.org/10.1109/CDC56724.2024.10886763" target="_blank" rel="noopener noreferrer">Publisher Link</a>
-                        </li>
-                        <li>
-                            <strong>Strengthening the Nigerian grid: Impact of SCR thresholds on synchronous condenser allocation for inverter-based generation integration</strong> (2024)<br>
-                            S. O. Sanni, O. O. Mohammed, A. I. Abdullateef, E. O. Badmus, and F. I. Bawonda<br>
-                            <em>2024 IEEE Power and Energy Conference at Illinois (PECI)</em>, <a href="https://doi.org/10.1109/PECI61370.2024.10525253" target="_blank" rel="noopener noreferrer">Publisher Link</a>
-                        </li>
-                        <li>
-                            <strong>Design and techno-economic analysis of impact of renewable energy on grid-connected power systems: Kakuri community, Nigeria as a case study</strong> (2022)<br>
-                            E. O. Badmus, O. P. Odekunle, and S. O. Omole<br>
-                            <em>Preprint</em>, <a href="https://doi.org/10.21203/rs.3.rs-2271994/v1" target="_blank" rel="noopener noreferrer">Preprint Link</a>
-                        </li>
-                        <li>
-                            <strong>Smart fingerprint biometric and RFID time-based attendance management system</strong> (2021)<br>
-                            E. O. Badmus, O. Odekunle, and D. Oyewobi<br>
-                            <em>European Journal of Electrical Engineering and Computer Science</em>, <a href="https://doi.org/10.24018/ejece.2021.5.4.339" target="_blank" rel="noopener noreferrer">Publisher Link</a>
-                        </li>
-                        <li>
-                            <strong>Wireless speed control for induction motor</strong> (2020)<br>
-                            E. O. Badmus and R. B. Wakeel<br>
-                            <em>American International Journal of Sciences and Engineering Research</em>, <a href="https://doi.org/10.46545/aijser.v3i1.321" target="_blank" rel="noopener noreferrer">Publisher Link</a>
-                        </li>
-                    </ul>
-                </div>
+    <footer>
+        <p>Emmanuel O. Badmus</p>
+    </footer>
 
-                <!-- TAB: EXPERIENCE -->
-                <div id="experience" class="tab-panel">
-                    <h2>Academic &amp; Professional Timeline</h2>
-                    
-                    <h3>Professional Experience</h3>
-                    <ul>
-                        <li>
-                            <strong>Graduate Research Assistant</strong> (2023 – Present)<br>
-                            GOAL LAB, University of Vermont<svg class="uvm-logo-emoji" aria-hidden="true"><use href="#uvm-shield"></use></svg>
-                        </li>
-                        <li>
-                            <strong>Chief Technical Adviser</strong> (2024 – Present)<br>
-                            <a href="https://pawatank.com/" target="_blank" rel="noopener noreferrer"><span style="white-space: nowrap;">PAWATANK<svg class="pawatank-logo-emoji" style="height: 0.85em; width: 3.4em; vertical-align: -0.08em; display: inline-block; margin-left: 0.2rem; margin-right: 0.1rem; color: var(--text-color);" aria-hidden="true"><use href="#pawatank-logo"></use></svg></span></a>, Lagos, Nigeria
-                        </li>
-                        <li>
-                            <strong>Solar Engineer</strong> (2022)<br>
-                            K-Devs Technologies, Nigeria
-                        </li>
-                        <li>
-                            <strong>Graduate Engineer (Trainee)</strong> (2021)<br>
-                            Pacific Energy Company Limited, Nigeria
-                        </li>
-                        <li>
-                            <strong>Engineering Intern</strong> (2019)<br>
-                            Osun State Broadcasting Corporation, Nigeria
-                        </li>
-                    </ul>
-
-                    <h3>Education</h3>
-                    <ul>
-                        <li>
-                            <strong>Ph.D. in Electrical Engineering</strong> (2023 – 2027, Expected)<br>
-                            University of Vermont<svg class="uvm-logo-emoji" aria-hidden="true"><use href="#uvm-shield"></use></svg>, Burlington, VT<br>
-                            <em>Advisor: <a href="https://www.amrit-pandey.com/" target="_blank" rel="noopener noreferrer">Dr. Amritanshu Pandey</a>.</em>
-                        </li>
-                        <li>
-                            <strong>M.Eng. in Power Engineering</strong> (2021 – 2023)<br>
-                            Wroclaw University of Science and Technology, Poland<br>
-                            <em>Grade: 5.00/5.00.</em>
-                        </li>
-                        <li>
-                            <strong>M.Sc. in Electrical &amp; Electronic Engineering</strong> (2020 – 2022)<br>
-                            University of Ibadan, Nigeria
-                        </li>
-                        <li>
-                            <strong>B.Eng. in Electrical &amp; Electronics Engineering</strong> (2015 – 2020)<br>
-                            Federal University, Oye-Ekiti, Nigeria
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- TAB: SKILLS -->
-                <div id="skills" class="tab-panel">
-                    <h2>Skills &amp; Expertise</h2>
-                    
-                    <h3>Research Focus</h3>
-                    <ul>
-                        <li><strong>Agentic AI for Power Grids</strong>: Verifiable workflow automation and LLM-driven grid analysis.</li>
-                        <li><strong>Hosting Capacity Analysis</strong>: Solar &amp; DER absorption margins.</li>
-                        <li><strong>Grid Simulation &amp; Optimization</strong>: Stability &amp; dispatch algorithms.</li>
-                        <li><strong>Electrical Power Systems</strong>: Power flow, dynamics, controls.</li>
-                        <li><strong>Multi-Renewable Integration</strong>: Solar, wind, and storage scale.</li>
-                        <li><strong>Circuit-Based Inverter Modeling</strong>: Equivalent circuit modeling.</li>
-                        <li><strong>Smart Energy Systems</strong>: Demand response &amp; control systems.</li>
-                    </ul>
-
-                    <h3>Tools &amp; Platforms</h3>
-                    <ul>
-                        <li><strong>Electrical Modeling</strong>: GridLab-D, PowerWorld, HOMER Pro, OpenDSS, ANSYS, MATLAB/Simulink</li>
-                        <li><strong>Optimization &amp; Data</strong>: Pyomo, Pandas, NumPy, SciPy, Matplotlib</li>
-                        <li><strong>Languages</strong>: Python, Julia, MATLAB</li>
-                        <li><strong>Other</strong>: Git, GitHub, LaTeX, Markdown</li>
-                    </ul>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- Tab Switching & OpenAlex script -->
     <script>
-        function openTab(evt, tabId) {
-            const panels = document.querySelectorAll('.tab-panel');
-            panels.forEach(panel => panel.classList.remove('active'));
-
-            const links = document.querySelectorAll('.tab-link');
-            links.forEach(link => link.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
-
+        // Replace the static publication list with the latest works from OpenAlex.
+        // If the request fails, the static list above stays on the page.
         document.addEventListener('DOMContentLoaded', () => {
             const authorIds = 'A5058256971|A5094274927';
             const worksUrl = `https://api.openalex.org/works?filter=author.id:${authorIds}&sort=publication_year:desc`;
@@ -325,78 +161,46 @@
                     return response.json();
                 })
                 .then(data => {
-                    if (data && data.results && data.results.length > 0) {
-                        const seenTitles = new Set();
-                        const items = [];
+                    if (!data || !data.results || data.results.length === 0) return;
+                    const seenTitles = new Set();
+                    const items = [];
 
-                        data.results.forEach(work => {
-                            try {
-                                if (!work.title) return;
-                                const titleKey = work.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-                                if (seenTitles.has(titleKey)) return;
-                                seenTitles.add(titleKey);
+                    data.results.forEach(work => {
+                        try {
+                            if (!work.title) return;
+                            const titleKey = work.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+                            if (seenTitles.has(titleKey)) return;
+                            seenTitles.add(titleKey);
 
-                                const authors = work.authorships 
-                                    ? work.authorships.map(a => a.author && a.author.display_name ? a.author.display_name : 'Unknown').join(', ') 
-                                    : 'Unknown';
+                            const authors = work.authorships
+                                ? work.authorships.map(a => a.author && a.author.display_name ? a.author.display_name : 'Unknown').join(', ')
+                                : 'Unknown';
 
-                                const venue = work.primary_location && work.primary_location.source && work.primary_location.source.display_name 
-                                    ? work.primary_location.source.display_name 
-                                    : (work.biblio && work.biblio.volume ? `Journal Vol. ${work.biblio.volume}` : 'Scholarly Work');
-                                    
-                                const linkUrl = work.doi || (work.open_access && work.open_access.oa_url ? work.open_access.oa_url : work.id);
-                                const linkText = work.doi ? 'Publisher Link' : 'Open Access PDF';
+                            const venue = work.primary_location && work.primary_location.source && work.primary_location.source.display_name
+                                ? work.primary_location.source.display_name
+                                : (work.biblio && work.biblio.volume ? `Journal Vol. ${work.biblio.volume}` : 'Scholarly Work');
 
-                                items.push(`
-                                    <li>
-                                        <strong>${work.title}</strong> (${work.publication_year})<br>
-                                        ${authors}<br>
-                                        <em>${venue}</em>, <a href="${linkUrl}" target="_blank" rel="noopener noreferrer">${linkText}</a>
-                                    </li>
-                                `);
-                            } catch (e) {
-                                console.error('Error processing work:', work, e);
-                            }
-                        });
+                            const linkUrl = work.doi || (work.open_access && work.open_access.oa_url ? work.open_access.oa_url : work.id);
+                            const linkText = work.doi ? 'Publisher Link' : 'Open Access PDF';
 
-                        if (items.length > 0) {
-                            const publicationsList = document.getElementById('publications-list');
-                            publicationsList.innerHTML = items.join('');
+                            items.push(`
+                                <li>
+                                    <strong>${work.title}</strong> (${work.publication_year})<br>
+                                    ${authors}<br>
+                                    <em>${venue}</em>, <a href="${linkUrl}">${linkText}</a>
+                                </li>
+                            `);
+                        } catch (e) {
+                            console.error('Error processing work:', work, e);
                         }
+                    });
+
+                    if (items.length > 0) {
+                        document.getElementById('publications-list').innerHTML = items.join('');
                     }
                 })
                 .catch(error => console.error('Error fetching OpenAlex publications:', error));
         });
-
-        // Theme switching: defaults to Light during day (6am-7pm), Dark at night
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.contains('theme-dark');
-            const newTheme = isDark ? 'light' : 'dark';
-            document.documentElement.className = 'theme-' + newTheme;
-            localStorage.setItem('user-theme', newTheme);
-            updateThemeBtn();
-        }
-
-        function updateThemeBtn() {
-            const btn = document.getElementById('theme-toggle-btn');
-            if (!btn) return;
-            const isDark = document.documentElement.classList.contains('theme-dark');
-            btn.innerHTML = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
-        }
-
-        // Auto-check time if user hasn't explicitly locked theme in localStorage
-        setInterval(() => {
-            if (!localStorage.getItem('user-theme')) {
-                const hour = new Date().getHours();
-                const autoTheme = (hour >= 6 && hour < 19) ? 'light' : 'dark';
-                if (!document.documentElement.classList.contains('theme-' + autoTheme)) {
-                    document.documentElement.className = 'theme-' + autoTheme;
-                    updateThemeBtn();
-                }
-            }
-        }, 60000);
-
-        updateThemeBtn();
     </script>
 </body>
 </html>
