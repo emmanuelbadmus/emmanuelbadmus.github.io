@@ -534,11 +534,10 @@ body {
     width: 100%;
     flex-shrink: initial;
     overflow-y: visible;
-    border: 1px solid var(--border-color);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    padding: 1.75rem 2rem;
-    background-color: var(--bg-color);
+    border: none;
+    border-radius: 0;
+    padding: 1.75rem 0 1rem;
+    background-color: transparent;
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 2rem;
@@ -593,16 +592,16 @@ body {
 .content-area {
     height: auto;
     overflow: visible;
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-top: none;
-    border-radius: 0 0 8px 8px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
 }
 
 .tab-nav {
     position: sticky;
     top: 0;
     z-index: 5;
+    background-color: var(--body-bg);
 }
 
 .tab-content-container {
@@ -629,4 +628,9 @@ body {
     .contact-list {
         justify-self: stretch;
     }
+}
+
+/* Plain page: one background color for the whole site */
+body {
+    background-color: var(--body-bg);
 }
