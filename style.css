@@ -97,3 +97,13 @@ footer {
         width: 100px;
     }
 }
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.contact-list li {
+    margin: 0;
+}
