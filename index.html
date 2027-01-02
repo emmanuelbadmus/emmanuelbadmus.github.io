@@ -36,11 +36,11 @@
             <p>I am also Chief Technical Adviser at <a href="https://pawatank.com/">PAWATANK</a>, designing solar-powered charging for communities in Africa.</p>
 
             <h3>News</h3>
-            <ul class="plain-list">
-                <li><strong>Sep 2026</strong>: Launched the <a href="grid/">ACTIVSg500 CAD Explorer</a>.</li>
-                <li><strong>May 2026</strong>: PhD internship at the National Laboratory of the Rockies, with <a href="https://fengcong1992.github.io/">Dr. Cong Feng</a>.</li>
-                <li><strong>Aug 2025</strong>: <a href="https://arxiv.org/abs/2508.17094">PowerChain</a>, my first paper on agentic AI for power systems.</li>
-                <li><strong>Dec 2024</strong>: <a href="https://arxiv.org/abs/2403.18085">ANOCA</a> presented at IEEE CDC, Milan.</li>
+            <ul class="plain-list dated">
+                <li><span class="when">Sep 2026</span><span>Launched the <a href="grid/">ACTIVSg500 CAD Explorer</a>.</span></li>
+                <li><span class="when">May 2026</span><span>PhD internship at the National Laboratory of the Rockies, with <a href="https://fengcong1992.github.io/">Dr. Cong Feng</a>.</span></li>
+                <li><span class="when">Aug 2025</span><span><a href="https://arxiv.org/abs/2508.17094">PowerChain</a>, my first paper on agentic AI for power systems.</span></li>
+                <li><span class="when">Dec 2024</span><span><a href="https://arxiv.org/abs/2403.18085">ANOCA</a> presented at IEEE CDC, Milan.</span></li>
             </ul>
         </section>
 
@@ -54,14 +54,14 @@
             <p>Try the <a href="grid/">ACTIVSg500 CAD Grid Explorer</a>, an in-browser grid simulator checked against MATPOWER 8.0.</p>
 
             <h3>Publications</h3>
-            <ul id="publications-list" class="plain-list">
-                <li><a href="https://arxiv.org/abs/2508.17094">Powerchain: Automating distribution grid analysis with agentic AI</a> (2025)</li>
-                <li><a href="https://ieeexplore.ieee.org/abstract/document/11364329">Two-Stage Bidirectional Inverter Equivalent Circuit Model</a> (2026)</li>
-                <li><a href="https://doi.org/10.1109/CDC56724.2024.10886763">ANOCA: AC network-aware optimal curtailment</a> (2024)</li>
-                <li><a href="https://doi.org/10.1109/PECI61370.2024.10525253">Strengthening the Nigerian grid: SCR thresholds and synchronous condensers</a> (2024)</li>
-                <li><a href="https://doi.org/10.21203/rs.3.rs-2271994/v1">Renewable energy techno-economics, Kakuri community, Nigeria</a> (2022)</li>
-                <li><a href="https://doi.org/10.24018/ejece.2021.5.4.339">Smart fingerprint biometric and RFID attendance system</a> (2021)</li>
-                <li><a href="https://doi.org/10.46545/aijser.v3i1.321">Wireless speed control for induction motor</a> (2020)</li>
+            <ul id="publications-list" class="plain-list dated">
+                <li><span class="when">2025</span><a href="https://arxiv.org/abs/2508.17094">Powerchain: Automating distribution grid analysis with agentic AI</a></li>
+                <li><span class="when">2026</span><a href="https://ieeexplore.ieee.org/abstract/document/11364329">Two-Stage Bidirectional Inverter Equivalent Circuit Model</a></li>
+                <li><span class="when">2024</span><a href="https://doi.org/10.1109/CDC56724.2024.10886763">ANOCA: AC network-aware optimal curtailment</a></li>
+                <li><span class="when">2024</span><a href="https://doi.org/10.1109/PECI61370.2024.10525253">Strengthening the Nigerian grid: SCR thresholds and synchronous condensers</a></li>
+                <li><span class="when">2022</span><a href="https://doi.org/10.21203/rs.3.rs-2271994/v1">Renewable energy techno-economics, Kakuri community, Nigeria</a></li>
+                <li><span class="when">2021</span><a href="https://doi.org/10.24018/ejece.2021.5.4.339">Smart fingerprint biometric and RFID attendance system</a></li>
+                <li><span class="when">2020</span><a href="https://doi.org/10.46545/aijser.v3i1.321">Wireless speed control for induction motor</a></li>
             </ul>
             <p><a href="https://arxiv.org/a/badmus_e_1.html">arXiv profile</a> · <a href="https://www.wevolver.com/profile/emmanuel.badmus">Wevolver</a></p>
         </section>
@@ -136,7 +136,7 @@
 
                             const linkUrl = work.doi || (work.open_access && work.open_access.oa_url ? work.open_access.oa_url : work.id);
 
-                            items.push(`<li><a href="${linkUrl}">${work.title}</a> (${work.publication_year})</li>`);
+                            items.push(`<li><span class="when">${work.publication_year}</span><a href="${linkUrl}">${work.title}</a></li>`);
                         } catch (e) {
                             console.error('Error processing work:', work, e);
                         }
