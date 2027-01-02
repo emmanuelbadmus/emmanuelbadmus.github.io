@@ -110,7 +110,7 @@ footer {
 
 .dated li {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 9rem 1fr;
     column-gap: 1rem;
     margin-bottom: 0.7rem;
 }
@@ -122,5 +122,13 @@ footer {
 }
 
 #publications-list .when {
+    font-weight: normal;
+}
+
+.dated-range li {
+    grid-template-columns: 9rem 1fr;
+}
+
+.dated-range .when {
     font-weight: normal;
 }
